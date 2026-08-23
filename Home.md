@@ -14,4 +14,4 @@ Cliente de escritorio para crear, editar y publicar artículos en Telegra.ph.
 
 - [GitHub](https://github.com/seguidodoblado/telegraph-writer)
 - [Releases](https://github.com/seguidodoblado/telegraph-writer/releases)
-- [PPA](https://git.launchpad.net/telegraph-writer)
+- [PPA](https://launchpad.net/telegraph-writer)
