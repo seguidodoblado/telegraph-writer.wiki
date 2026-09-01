@@ -1,19 +1,36 @@
 # Uso
 
-1. Abre Ajustes y configura el access token.
-2. Pulsa Nuevo y escribe el título y el contenido Markdown.
-3. Usa Vista previa para revisar el resultado.
-4. Usa Publicar para crear un artículo.
-5. Carga artículos existentes y usa Actualizar para modificarlos.
+## Configuración
+
+1. Abre **Ajustes**.
+2. Introduce el access token de tu cuenta de Telegra.ph.
+3. Si quieres, elige una carpeta personalizada para los borradores locales. La ubicación predeterminada es `~/Telegra.ph`.
+4. Guarda la configuración.
+
+## Imágenes y alojamiento externo
+
+Las nuevas subidas de imágenes de Telegra.ph están actualmente deshabilitadas por el propio servicio. Por ese motivo, **Insertar imagen** utiliza [Catbox](https://catbox.moe/) como servicio alternativo de alojamiento.
+
+La aplicación sube la imagen a Catbox, recibe una URL pública y la inserta en el artículo mediante Markdown. Esto permite que la imagen aparezca tanto en la publicación como en **Vista previa**, pero implica depender de la disponibilidad y de las condiciones de uso de Catbox. Las imágenes se almacenan externamente y no forman parte del borrador Markdown local.
+
+## Flujo de trabajo
+
+- Usa **Nuevo** para empezar un artículo.
+- Usa **Guardar** para conservar una copia local en Markdown.
+- Usa **Publicar** cuando el artículo todavía no exista en Telegra.ph.
+- Usa **Actualizar** para aplicar cambios a un artículo ya publicado.
+- Si se intenta publicar un artículo ya existente, la aplicación lo bloquea para evitar crear un duplicado.
+- **Vista previa** abre una representación del artículo en el navegador.
+- **Insertar imagen** sube una imagen compatible a Catbox y añade su referencia Markdown en el editor.
 
 ## Borradores
 
-Guardar crea un Markdown y un archivo .telegraph.json con título, ruta y URL. Los borradores se guardan en ~/Telegra.ph.
-
-## Imágenes
-
-Insertar imagen sube JPG, JPEG, PNG o GIF a Catbox y añade una referencia Markdown. Telegra.ph ha deshabilitado sus nuevas subidas de imágenes, por eso se usa alojamiento externo.
+Guardar crea un Markdown y un archivo `.telegraph.json` con título, ruta y URL. Los borradores se guardan en `~/Telegra.ph`.
 
 ## Publicar frente a actualizar
 
-Si el documento ya tiene una ruta de Telegra.ph, Publicar se bloquea para evitar duplicados. Usa Actualizar.
+Si el documento ya tiene una ruta de Telegra.ph, **Publicar** se bloquea para evitar duplicados. Usa **Actualizar** para aplicar cambios a un artículo ya publicado.
+
+## Seguridad
+
+El access token permite modificar los artículos de la cuenta. No lo compartas ni subas `~/.config/telegraph-writer/config.json` a un repositorio.
