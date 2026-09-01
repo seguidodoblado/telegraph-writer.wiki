@@ -3,6 +3,7 @@
 ## Paquete .deb desde GitHub
 
 Descarga el paquete desde [Releases](https://github.com/seguidodoblado/telegraph-writer/releases) e instala con:
+
 ```bash
 sudo apt install ./telegraph-writer_x.x.x-x_all.deb
 ```
