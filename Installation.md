@@ -1,37 +1,28 @@
 # Instalación
 
-## Paquete .deb desde GitHub
+## Paquete `.deb` desde GitHub
 
-Descarga el paquete desde [Releases](https://github.com/seguidodoblado/telegraph-writer/releases) e instala con:
+Descarga el paquete `.deb` desde [Releases](https://github.com/seguidodoblado/telegraph-writer/releases) e instala con:
 
 ```bash
 sudo apt install ./telegraph-writer_x.x.x-x_all.deb
 ```
 
-## Ejecución desde el código fuente
+El paquete utiliza Python 3 y GTK4/PyGObject del sistema y crea el lanzador de escritorio.
 
-Para desarrollo o pruebas, instala las dependencias del sistema:
+## Código fuente
 
-```bash
-sudo apt install python3 python3-gi gir1.2.-gtk-4.0
-python3 telegraph_writer_py
-```
-
-Después puedes clonar este repositorio en el directorio que prefieras con:
+El código fuente está disponible en [GitHub](https://github.com/seguidodoblado/telegra-writer), [Launchpad](https://launchpad.net/telegra-writer) y [GitLab](https://gitlab.com/seguidodoblado/telegra-writer)
 
 ```bash
 git clone https://git.launchpad.net/telegraph-writer
 cd telegraph-writer
-```
-
-Y ejecuta la aplicación de prueba con:
-
-```bash
+sudo apt install python3 python3-gi gir1.2-gtk-4.0
 python3 telegraph_writer.py
 ```
 
 ## Configuración inicial
 
-Abre **Ajustes** e introduce el access token de Telegra.ph. Desde ese mismo diálogo también puedes elegir la carpeta donde se guardan los borradores locales. La ubicación predeterminada es ~/Telegra.ph.
+Configura el access token desde **Ajustes**. Desde ese mismo diálogo también puedes elegir la carpeta donde se guardan los borradores locales. La ubicación predeterminada es `~/Telegra.ph`.
 
-El access token y la carpeta seleccionada se guardan localmente en ~/.config/telegraph-writer/config.json.
+El access token y la carpeta seleccionada se guardan en `~/.config/telegraph-writer/config.json`.
