@@ -15,10 +15,10 @@ sudo apt install ./telegraph-writer_x.x.x-x_all.deb
 
 ## Código fuente
 
-El código fuente está disponible en [GitHub](https://github.com/seguidodoblado/telegraph-writer), [Launchpad](https://git.launchpad.net/telegraph-writer) y [GitLab](https://gitlab.com/seguidodoblado/telegraph-writer)
+El código fuente está disponible en [GitHub](https://github.com/seguidodoblado/telegraph-writer) y [GitLab](https://gitlab.com/seguidodoblado/telegraph-writer)
 
 ```bash
-git clone https://git.launchpad.net/telegraph-writer
+git clone https://github.com/seguidodoblado/telegraph-writer.git
 cd telegraph-writer
 sudo apt install python3 python3-gi gir1.2-gtk-4.0
 python3 telegraph_writer.py
