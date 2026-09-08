@@ -2,22 +2,31 @@
 
 ## Dependencias
 
-sudo apt install devscripts debhelper dh-python dh-virtualenv python3-all python3-venv lintian
+```bash
+sudo apt install dpkg-dev lintian
+```
 
-Como python3-pyside6 no está disponible en todas las versiones de Ubuntu/Mint, dh-virtualenv instala PySide6 desde requirements.txt dentro del paquete.
+El paquete usa las dependencias GTK4/PyGObject del sistema (`python3`, `python3-gi`, `gir1.2-gtk-4.0`) y no incluye un entorno virtual.
 
 ## Construcción local
 
-debuild -us -uc -b
-sudo apt install ../telegraph-writer_2.1.0-1_all.deb
-lintian ../telegraph-writer_2.1.0-1_all.deb
+```bash
+./build-deb.sh
+sudo apt install ../telegraph-writer_X.Y.Z-N_all.deb
+lintian ../telegraph-writer_X.Y.Z-N_all.deb
+```
 
-Los artefactos generados de debian/ están excluidos por .gitignore.
+La versión `X.Y.Z-N` se lee de `debian/changelog`. El entorno `.venv` y la carpeta temporal `.deb-stage` están excluidos por `.gitignore`.
 
 ## GitHub Release
 
-Usa la etiqueta v2.1.0, el título Telegraph Writer 2.1.0 y adjunta el DEB.
+La versión se obtiene automáticamente de la primera entrada de `debian/changelog`; no hay que editar una constante de versión.
 
 ## PPA de Launchpad
 
-Launchpad necesita el paquete fuente, no el DEB binario: debuild -S -sa y después dput ppa:seguidodoblado/telegraph-writer ../telegraph-writer_2.1.0-1_source.changes
+Launchpad necesita el paquete fuente, no el `.deb` binario:
+
+```bash
+debuild -S -sa
+dput ppa:seguidodoblado/telegraph-writer ../telegraph-writer_X.Y.Z-N_source.changes
+```

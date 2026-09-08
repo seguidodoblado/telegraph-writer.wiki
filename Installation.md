@@ -15,7 +15,7 @@ sudo apt install ./telegraph-writer_x.x.x-x_all.deb
 
 ## Código fuente
 
-El código fuente está disponible en [GitHub](https://github.com/seguidodoblado/telegra-writer), [Launchpad](https://launchpad.net/telegra-writer) y [GitLab](https://gitlab.com/seguidodoblado/telegra-writer)
+El código fuente está disponible en [GitHub](https://github.com/seguidodoblado/telegraph-writer), [Launchpad](https://git.launchpad.net/telegraph-writer) y [GitLab](https://gitlab.com/seguidodoblado/telegraph-writer)
 
 ```bash
 git clone https://git.launchpad.net/telegraph-writer

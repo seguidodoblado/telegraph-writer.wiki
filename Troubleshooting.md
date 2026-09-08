@@ -2,7 +2,18 @@
 
 ## GitHub rechaza un archivo grande
 
-No subas debian/telegraph-writer/: contiene el entorno virtual generado por dh-virtualenv. El .gitignore ya lo excluye.
+No subas `.deb-stage/`: contiene archivos temporales del paquete. El `.gitignore` ya lo excluye.
+
+## Launchpad rechaza la clave SSH
+
+Si aparece `Permission denied (publickey)`, carga la clave en el agente SSH:
+
+```bash
+eval "$(ssh-agent -s)"
+ssh-add ~/.ssh/seguidodoblado
+```
+
+Si funcionaba antes y deja de hacerlo, reiniciar la sesión del sistema suele volver a cargar el agente.
 
 ## Error al subir imágenes
 
@@ -10,12 +21,12 @@ Telegra.ph ha deshabilitado las nuevas subidas. Telegraph Writer usa Catbox. Com
 
 ## Advertencia al publicar
 
-Si aparece una advertencia, el documento ya tiene un current_path. Usa Actualizar para no crear un duplicado.
+Si aparece una advertencia, el documento ya tiene un `current_path`. Usa **Actualizar** para no crear un duplicado.
 
 ## Iconos ausentes
 
-La carpeta icons/ debe estar junto a telegraph_writer_qt.py y debe incluirse en el paquete.
+El archivo `telegraph-writer.svg` debe estar en la raíz del proyecto para que el lanzador y el diálogo Acerca de puedan utilizarlo.
 
 ## Error con el access token
 
-Comprueba el token desde Ajustes y usa Comprobar conexión. La configuración se guarda en ~/.config/telegraph-writer/config.json.
+Comprueba el token desde **Ajustes** y usa **Comprobar conexión**. La configuración se guarda en `~/.config/telegraph-writer/config.json`.
