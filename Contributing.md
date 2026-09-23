@@ -11,13 +11,19 @@ sudo apt install python3 python3-gi gir1.2-gtk-4.0
 python3 telegraph_writer.py
 ```
 
+Las pruebas automáticas no necesitan ventana ni red:
+
+```bash
+python3 -m unittest discover -s tests
+```
+
 Para verificar el empaquetado: `./build-deb.sh` (ver [Empaquetado](Packaging)).
 
 ## Proponer cambios
 
 1. Crea una rama desde `main`.
 2. Haz cambios pequeños y con un solo propósito por *pull request*.
-3. Comprueba que la aplicación arranca y que el `.deb` se construye.
+3. Comprueba que las pruebas pasan, que la aplicación arranca y que el `.deb` se construye. Si tocas la interfaz o los temas, compruébalo además en pantalla, no solo leyendo el código.
 4. Si cambia el comportamiento visible, actualiza el wiki.
 
 ### Revisión de coherencia con el wiki
@@ -46,4 +52,5 @@ La participación (incidencias, *pull requests*, debates) se rige por el [códig
 ## Estilo
 
 - Python 3 con PyGObject/GTK4, sin dependencias nuevas salvo necesidad justificada.
+- Una sentencia por línea (sin encadenar con `;`) y la lógica que no depende de la ventana, como función de módulo con su prueba en `tests/`.
 - Respeta la licencia [GPL](https://github.com/seguidodoblado/telegraph-writer/blob/main/LICENSE) del proyecto.
