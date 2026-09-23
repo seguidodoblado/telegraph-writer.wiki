@@ -26,12 +26,22 @@ La aplicación sube la imagen a Catbox, recibe una URL pública y la inserta en 
 
 ## Borradores
 
-Guardar crea un Markdown y un archivo `.telegraph.json` con título, ruta y URL. Los borradores se guardan en `~/Telegra.ph`.
+Guardar crea un Markdown y un archivo `.telegraph.json` con título, ruta y URL. Se escriben en la carpeta configurada en **Ajustes** (`draft_dir`), que por defecto es `~/Telegra.ph`. Si esa carpeta no existe o no tiene permiso de escritura, usa **Ajustes → Elegir…** para apuntar a otra.
 
 ## Publicar frente a actualizar
 
 Si el documento ya tiene una ruta o una URL de Telegra.ph, **Publicar** se bloquea para evitar duplicados. Usa **Actualizar** para aplicar cambios a un artículo ya publicado.
 
+## Diagnóstico
+
+- **La lista de artículos sale vacía**: sin access token no hay nada que cargar; la barra lateral muestra «Sin configurar» y vacía la lista. Con un token incorrecto verás «Sin conexión» y el motivo en la barra de estado.
+- **Error al subir imágenes**: Catbox puede rechazar el archivo; comprueba la extensión (JPG, JPEG, PNG o GIF), el tamaño (menos de 200 MB) y la conexión de red.
+- **«Este artículo ya existe en Telegra.ph»**: es la protección contra duplicados; usa **Actualizar**.
+- **«Este artículo todavía no está publicado»**: usa **Publicar** para crearlo.
+- **Icono genérico en el lanzador**: `telegraph-writer.svg` debe acompañar a `telegraph_writer.py` (en el paquete queda en `/opt/telegraph-writer`).
+- **El tema no cambia en la ventana abierta**: es esperado; la aplicación reinicia el proceso para aplicarlo (ver [Arquitectura](Architecture)).
+- **Texto sin guardar al cambiar de tema**: se conserva en `config.json` bajo la clave temporal `_pending_session` y se recupera al reiniciar. Si la aplicación se cierra por la fuerza justo en ese momento, revisa ese archivo antes de borrarlo.
+
 ## Seguridad
 
-El access token permite modificar los artículos de la cuenta. No lo compartas ni subas `~/.config/telegraph-writer/config.json` a un repositorio.
+El access token permite modificar los artículos de la cuenta. No lo compartas ni subas `~/.config/telegraph-writer/config.json` a un repositorio. Ten en cuenta además que, mientras se aplica un cambio de tema, ese archivo puede contener temporalmente el título y el texto del borrador en curso (`_pending_session`).

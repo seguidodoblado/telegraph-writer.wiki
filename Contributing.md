@@ -20,11 +20,28 @@ Para verificar el empaquetado: `./build-deb.sh` (ver [Empaquetado](Packaging)).
 3. Comprueba que la aplicación arranca y que el `.deb` se construye.
 4. Si cambia el comportamiento visible, actualiza el wiki.
 
+### Revisión de coherencia con el wiki
+
+Antes de dar por buena una *pull request*, comprueba que la documentación sigue describiendo el código:
+
+- cada función, atributo y archivo citado en [Arquitectura](Architecture) debe existir todavía con ese nombre;
+- si cambian los menús, la barra de herramientas, los diálogos o los mensajes de la barra de estado, actualiza [Uso](Usage);
+- si cambian `debian/changelog`, `build-deb.sh` o las dependencias, actualiza [Empaquetado](Packaging) e [Instalación](Installation);
+- un `grep` de los identificadores citados ayuda a localizar lo que hay que retocar:
+
+```bash
+grep -rnoE '`[A-Za-z_]+\(\)`|`[A-Z_]{3,}`' *.md | sort -u
+```
+
 ## Qué no subir
 
-- `.deb-stage/`, `__pycache__/` ni `*.py[cod]` (los excluye `.gitignore`).
+- `.deb-stage/`, `__pycache__/`, `*.py[cod]` ni `*.deb` (los excluye `.gitignore`).
 - `~/.config/telegraph-writer/config.json`: contiene el access token.
 - El `.deb` final: se publica en las *Releases*, no en el repositorio.
+
+## Código de conducta
+
+La participación (incidencias, *pull requests*, debates) se rige por el [código de conducta](https://github.com/seguidodoblado/telegraph-writer/blob/main/CODE_OF_CONDUCT.md): comunicación respetuosa, sin insultos, acoso ni descalificaciones personales.
 
 ## Estilo
 

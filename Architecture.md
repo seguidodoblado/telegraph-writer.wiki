@@ -7,13 +7,12 @@ Este documento explica cómo está construido el programa y qué responsabilidad
 Telegraph Writer es una aplicación de escritorio Python/PyGObject/GTK4. Todo el programa vive en `telegraph_writer.py`, con la clase `TelegraphWriter(Gtk.Application)`, que contiene:
 
 - la ventana principal y sus controles;
-- las acciones `Gio.SimpleAction` (ajustes, nuevo, abrir, guardar, publicar, actualizar, vista previa, temas, acerca de);
 - la comunicación HTTP con Telegra.ph y Catbox mediante `urllib`;
 - la conversión entre Markdown y nodos de Telegra.ph;
 - el guardado de configuración y borradores;
 - los diálogos asíncronos `Gtk.FileDialog` para abrir, guardar e insertar imágenes.
 
-`telegraph-writer.svg` es el icono del lanzador y del diálogo Acerca de. Los menús usan `Gio.MenuItem` con nombres de icono simbólicos (por ejemplo `weather-clear-symbolic`, `help-about-symbolic`).
+`telegraph-writer.svg` es el icono del lanzador y del diálogo Acerca de. Los menús (`build_menubar()` → `menu_popover()`) son `Gtk.MenuButton` con un `Gtk.Popover` de botones e iconos del tema (`document-new`, `weather-clear`, `help-about`…), y la barra de herramientas (`build_toolbar()`) sigue ese mismo estilo. No hay menús `Gio.Menu`, ni acciones `Gio.SimpleAction`, ni atajos de teclado: los controles llaman directamente a los métodos de la clase.
 
 ## Configuración y constantes
 
@@ -24,9 +23,15 @@ Al principio del archivo se definen el nombre y la versión (`APP_NAME`, `APP_VE
 - `CONFIG_FILE`: `~/.config/telegraph-writer/config.json`.
 - `DRAFT_DIR`: carpeta inicial `~/Telegra.ph`, donde se guardan los borradores Markdown. La carpeta se puede personalizar desde **Ajustes** y se guarda como `draft_dir` en la configuración.
 
-La versión se lee del fichero `VERSION` (generado por `build-deb.sh` desde `debian/changelog`); si no existe, se extrae de `debian/changelog`, y como último recurso es `0.0.0`. Se muestra en el diálogo **Acerca de**.
+La versión se lee del fichero `VERSION` (generado por `build-deb.sh` desde `debian/changelog`); si no existe, se extrae de `debian/changelog`, y como último recurso es `0.0.0`. Se muestra en el diálogo **Acerca de**. El `VERSION` que se instala en `/opt/telegraph-writer` contiene la versión completa, con la revisión Debian (por ejemplo `2.3.2-1ubuntu1`), de modo que el diálogo muestra la misma cadena en la versión instalada y al ejecutar el código fuente.
 
-`read_config()` lee el JSON de configuración y devuelve un diccionario vacío si no existe o no se puede leer. El diálogo **Ajustes** guarda `access_token` y `draft_dir`; `set_theme()` guarda `dark_mode` (Adwaita / Adwaita-dark).
+`read_config()` lee el JSON de configuración y devuelve un diccionario vacío si no existe o no se puede leer. El diálogo **Ajustes** guarda `access_token` y `draft_dir`; `set_theme()` guarda `dark_mode` y aplica `theme_variant()`.
+
+### Temas claro y oscuro
+
+`theme_variant(name, dark)` deriva el tema hermano a partir del tema XSETTINGS del sistema (capturado en `on_activate` como `system_theme`): quita el sufijo `-Dark` para el modo claro y, para el oscuro, conserva la convención `Mint-Y-Dark-<Acento>` de Linux Mint (con caso especial `Adwaita` → `Adwaita-dark`). Así no se pierde el color de acento del usuario en ninguno de los dos modos.
+
+Cambiar `gtk-theme-name` en caliente no repinta una ventana ya presentada en Cinnamon/Mint, así que si la aplicación ya está en marcha `set_theme()` **reinicia el proceso** con `os.execvpe`. Antes de reiniciar guarda el borrador en curso en `config.json` bajo la clave temporal `_pending_session`; `restore_pending_session()` lo recupera al arrancar y elimina la clave. Mientras esa clave exista, `config.json` contiene el título y el texto del artículo.
 
 ## Comunicación con servicios externos
 
@@ -34,7 +39,7 @@ Las peticiones de red son síncronas (sin hilos de trabajo): se ejecutan en el h
 
 ### API de Telegra.ph
 
-`telegraph_api(method, params, path)` construye peticiones POST codificadas como `application/x-www-form-urlencoded` (tiempo de espera de 30 s). Se usa para:
+`telegraph_api(method, params, path)` construye peticiones POST codificadas como `application/x-www-form-urlencoded` (tiempo de espera de 30 s) y es el **único punto de acceso** a la API: todas las llamadas pasan por ella y el tercer argumento `path` se usa en `getPage`. Se usa para:
 
 - `getAccountInfo`: comprobar la cuenta;
 - `getPageList`: cargar artículos;
@@ -42,7 +47,7 @@ Las peticiones de red son síncronas (sin hilos de trabajo): se ejecutan en el h
 - `createPage`: publicar un artículo nuevo;
 - `editPage`: actualizar un artículo existente.
 
-La función valida el campo `ok` de la respuesta y convierte los errores de la API en excepciones `RuntimeError` legibles.
+La función valida el campo `ok` de la respuesta y convierte los errores de la API en excepciones `RuntimeError` legibles. Devuelve directamente el valor de `result`, así que cada llamada solo lee los campos que necesita (`pages`, `short_name`, `path`, `url`…). `load_pages()` usa `getPageList` con `limit: 200`, `load_article()` usa `getPage` y `account_name()` usa `getAccountInfo`.
 
 ### Imágenes con Catbox
 
@@ -89,7 +94,9 @@ Telegra.ph no recibe Markdown directamente: recibe una lista de nodos JSON. El p
 - `current_path`: identifica un artículo ya publicado;
 - `current_url`: URL pública del artículo;
 - `current_file`: borrador Markdown local;
-- `draft_dir`: carpeta seleccionada para abrir y guardar borradores.
+- `draft_dir`: carpeta seleccionada para abrir y guardar borradores;
+- `pages`: último `getPageList` recibido, que alimenta el buscador;
+- `system_theme` y `presented`: tema XSETTINGS capturado al arrancar y si la ventana ya se ha presentado (ver [Temas claro y oscuro](#temas-claro-y-oscuro)).
 
 ### Acciones principales
 
@@ -101,7 +108,21 @@ Telegra.ph no recibe Markdown directamente: recibe una lista de nodos JSON. El p
 - `insert_image()`: selecciona, sube e inserta una imagen.
 - `settings()`: permite guardar el access token, elegir la carpeta de borradores y probar la conexión con `getAccountInfo`.
 
-La barra de herramientas y los menús (`build_toolbar()`, `build_menubar()`, `menu_with_icons()`) exponen esas acciones con iconos simbólicos. El tema claro/oscuro se cambia con `set_theme()`.
+La barra de herramientas (`build_toolbar()`) y los menús (`build_menubar()` → `menu_popover()`) llaman directamente a esos métodos, con iconos del tema. El tema claro/oscuro se cambia con `set_theme()`.
+
+### Barra lateral
+
+`build_sidebar()` construye la lista **MIS ARTÍCULOS**:
+
+- `self.search` (`Gtk.SearchEntry`) filtra en memoria sobre `self.pages` mediante `filter_articles()`, que reconstruye las filas de `self.article_list` (`Gtk.ListBox`) con el título y el número de vistas; cada fila guarda su `page` completo, que `load_article()` usa al activarla.
+- El indicador de conexión (`connection_dot` y `connection_label`) empieza en rojo con «Sin configurar» y pasa a verde («Conectado») o rojo («Sin conexión») según el resultado de `load_pages()`.
+- `account_label` muestra el `short_name` de la cuenta que devuelve `account_name()`, y `article_count_label` el número de artículos.
+
+`load_pages()` se ejecuta al arrancar, al guardar **Ajustes** y después de publicar o actualizar: pide `getPageList` con `limit: 200` y vuelca el resultado en la lista. `load_article()` pide `getPage` y reconstruye el editor con `content_to_text()`, fijando `current_path` y `current_url` para que **Publicar** quede bloqueado y el artículo solo se pueda **Actualizar**.
+
+### Barra de estado
+
+`self.statusbar` es un `Gtk.Label` que muestra el resultado de la última operación (artículos cargados, guardado, publicación, errores de red…). No hay contador de palabras ni de caracteres.
 
 ## Flujo de publicación
 
@@ -117,17 +138,18 @@ Esta separación es intencionada: evita que pulsar accidentalmente **Publicar** 
 
 `build-deb.sh` prepara el paquete en la carpeta temporal `.deb-stage`:
 
-- copia `telegraph_writer.py`, `telegraph-writer.svg` y un fichero `VERSION` generado desde `debian/changelog` a `/opt/telegraph-writer`;
-- instala el envoltorio `/usr/bin/telegraph-writer`, que ejecuta la aplicación con `/usr/bin/python3`;
+- copia `telegraph_writer.py`, `telegraph-writer.svg` y un fichero `VERSION` con la versión completa de `debian/changelog` a `/opt/telegraph-writer`;
+- instala el envoltorio `/usr/bin/telegraph-writer`, que ejecuta la aplicación con el `python3` del `PATH`;
 - instala el lanzador `.desktop` y el icono.
 
-El `control` generado declara `Depends: python3, python3-gi, gir1.2-gtk-4.0`. La carpeta `debian/` solo contiene `changelog`, `telegraph-writer-launcher` y `telegraph-writer.desktop`. El resultado es un paquete pequeño que utiliza GTK4/PyGObject del sistema.
+El `control` generado declara `Depends: python3, python3-gi, gir1.2-gtk-4.0 (>= 4.10)`, que es el mínimo de GTK que necesita el código (`Gtk.FileDialog.save()` y `select_folder()`). La carpeta `debian/` solo contiene `changelog`, `telegraph-writer-launcher` y `telegraph-writer.desktop`. El resultado es un paquete pequeño que utiliza GTK4/PyGObject del sistema.
 
 ## Archivos generados que no deben versionarse
 
 Según `.gitignore`, no deben entrar en Git:
 
 - `.deb-stage/`;
+- el paquete resultante (`*.deb`);
 - `__pycache__/` y `*.py[cod]`.
 
-El `.deb` final se publica como artefacto de una Release de GitHub; no se guarda dentro del repositorio.
+El `.deb` final se publica como artefacto de una Release de GitHub; no se guarda dentro del repositorio. El proceso es manual: el repositorio no tiene CI ni flujos de GitHub Actions.

@@ -2,8 +2,8 @@
 
 ## Requisitos
 
-- Linux con Python 3.10 o posterior.
-- GTK4 y PyGObject (`python3-gi`, `gir1.2-gtk-4.0`).
+- Linux con Python 3 (3.8 o posterior) y PyGObject (`python3-gi`, `gir1.2-gtk-4.0`).
+- GTK 4.10 o posterior: la aplicación usa `Gtk.FileDialog.save()` y `select_folder()`, disponibles a partir de esa versión (Ubuntu 24.04 «noble» incluye GTK 4.14; en Ubuntu 22.04, con GTK 4.6, esos diálogos no existen y la aplicación fallaría).
 
 ## Paquete `.deb` desde GitHub
 
