@@ -2,10 +2,10 @@
 
 ## Dependencias
 
-El paquete usa las dependencias GTK4/PyGObject del sistema y declara `gir1.2-gtk-4.0 (>= 4.10)`, el mínimo que necesita el código (`Gtk.FileDialog` y `Gtk.AlertDialog`):
+El paquete usa las dependencias GTK4/PyGObject del sistema y declara `gir1.2-gtk-4.0 (>= 4.12)`, el mínimo que necesita el código (`Gtk.FileDialog` y `Gtk.AlertDialog` desde 4.10, y `Gtk.CssProvider.load_from_string()` desde 4.12). Además **recomienda** `gir1.2-webkit-6.0`, que aporta el panel de vista previa; sin él la aplicación funciona igual y abre la vista previa en el navegador. Con `apt install --no-install-recommends` no se instala:
 
 ```bash
-sudo apt install python3 python3-gi gir1.2-gtk-4.0
+sudo apt install python3 python3-gi gir1.2-gtk-4.0 gir1.2-webkit-6.0
 ```
 
 Las herramientas de construcción y verificación van aparte:

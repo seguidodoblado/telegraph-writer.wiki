@@ -7,7 +7,7 @@ Los cambios se proponen en [GitHub](https://github.com/seguidodoblado/telegraph-
 ## Probar cambios
 
 ```bash
-sudo apt install python3 python3-gi gir1.2-gtk-4.0
+sudo apt install python3 python3-gi gir1.2-gtk-4.0 gir1.2-webkit-6.0
 python3 telegraph_writer.py
 ```
 
