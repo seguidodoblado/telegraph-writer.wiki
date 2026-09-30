@@ -1,0 +1,30 @@
+# Historial de versiones
+
+Este es un resumen de los hitos principales. El detalle completo, versión a versión, está en
+[`debian/changelog`](https://github.com/seguidodoblado/telegraph-writer/blob/main/debian/changelog) del
+repositorio.
+
+## Versión actual: 2.5.1 (2026-09-27)
+
+## Hitos principales
+
+- **2.1.0–2.1.2** — Primer paquete Debian: lanzador de escritorio, icono e instalación del envoltorio ejecutable.
+- **2.2.0** — Rediseño del estilo gráfico (versión anterior sobre PySide6/Qt).
+- **2.3.0** — Migración completa a GTK4 y PyGObject.
+- **2.3.1** — Deja de forzar el tema Adwaita al cambiar de tema; respeta el color de acento del tema del sistema.
+- **2.3.2** — Corrección del cambio de vuelta a tema claro: el proceso se reinicia para aplicar el tema, derivando
+  la variante clara/oscura del tema Mint-Y del sistema para conservar el acento en ambos modos.
+- **2.3.3** — Corrección del reinicio al cambiar de tema en el paquete instalado; conserva el icono del panel.
+- **2.4.0** — Corrección de pérdida de datos al actualizar un artículo cargado (conserva formato en línea y
+  niveles de encabezado), aviso antes de descartar cambios sin guardar, paginación de la lista de artículos,
+  archivo de configuración privado, listas numeradas, bloques de código y líneas horizontales, copyright y
+  changelog en el paquete.
+- **2.4.1** — La vista previa renderiza el Markdown como lo hace Telegra.ph, en lugar de como texto plano.
+- **2.4.2** — Iconos simbólicos monocromos en el tema oscuro (el tema claro conserva los iconos de color).
+- **2.4.3** — Al cargar un artículo desde Telegra.ph, el editor separa los bloques con una línea en blanco.
+- **2.5.0** — La vista previa pasa a ser un panel WebKit junto al editor, que se actualiza mientras escribes;
+  botones **Publicar** (verde) y **Actualizar** (azul), este último deshabilitado hasta que el artículo esté
+  publicado.
+- **2.5.1** — El diálogo «Acerca de» pasa a ser la ventana estándar de GNOME.
+
+Ver también: [Solución de problemas](es-01-7-solucion-problemas).

@@ -1,0 +1,28 @@
+# Version History
+
+This is a summary of the main milestones. Full, version-by-version detail is in
+[`debian/changelog`](https://github.com/seguidodoblado/telegraph-writer/blob/main/debian/changelog) in the
+repository.
+
+## Current version: 2.5.1 (2026-09-27)
+
+## Main milestones
+
+- **2.1.0–2.1.2** — First Debian package: desktop launcher, icon, and installation of the executable wrapper.
+- **2.2.0** — Graphical style redesign (the earlier version ran on PySide6/Qt).
+- **2.3.0** — Full migration to GTK4 and PyGObject.
+- **2.3.1** — Stopped forcing the Adwaita theme on toggle; respects the system theme's accent color.
+- **2.3.2** — Fixed switching back to the light theme: the process now restarts to apply the theme, deriving the
+  light/dark variant of the system's Mint-Y theme to keep the accent color in both modes.
+- **2.3.3** — Fixed the theme-switch restart in the installed package; keeps the panel icon.
+- **2.4.0** — Fixed data loss when updating a loaded article (keeps inline formatting and heading levels), warns
+  before discarding unsaved changes, paginates the article list, private configuration file, numbered lists,
+  code blocks and horizontal rules, copyright and changelog shipped in the package.
+- **2.4.1** — The preview renders the Markdown the way Telegra.ph does, instead of as plain text.
+- **2.4.2** — Monochrome symbolic icons in dark mode (light mode keeps the colour icons).
+- **2.4.3** — Loading an article from Telegra.ph now separates blocks with a blank line in the editor.
+- **2.5.0** — The preview becomes a WebKit panel next to the editor, updating live while typing; **Publish**
+  (green) and **Update** (blue) buttons, the latter disabled until the article is published.
+- **2.5.1** — The About dialog is now the standard GNOME window.
+
+See also: [Troubleshooting](en-01-7-troubleshooting).
