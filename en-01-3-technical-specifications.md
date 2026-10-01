@@ -75,4 +75,14 @@ Published or updated articles always use the nodes produced by the Markdown → 
 way to insert HTML or a node that Markdown can't express (embedded content, for example): any such node present
 in a loaded article is lost the next time it's **updated**.
 
+## Translations
+
+The UI uses `gettext` (Python's standard library), with Spanish as the source language written directly in the
+code: no `es` catalog is needed. `install_i18n()` binds the `telegraph-writer` domain to the `i18n/` folder (next
+to the script) and is called once, at startup, before any text is built; module-level constants can't be
+translated (they would be evaluated before that call), so every string is wrapped in `_()`/`ngettext()` right
+where it's used, never in a module-level assignment. Catalogs are built with `xgettext`/`msgfmt` from `po/*.po`
+(see [Installation & Setup](en-01-4-installation-and-setup) and `po/README.md`); the compiled `.mo` isn't
+versioned.
+
 See also: [Troubleshooting](en-01-7-troubleshooting), [Glossary](en-01-8-glossary).

@@ -77,4 +77,14 @@ Los artículos publicados o actualizados usan siempre los nodos que genera la co
 No hay forma de insertar HTML o un nodo que Markdown no pueda expresar (por ejemplo, contenido incrustado):
 cualquier nodo así presente en un artículo cargado se pierde al volver a **Actualizar**.
 
+## Traducciones
+
+La interfaz usa `gettext` (biblioteca estándar de Python), con el español como idioma fuente escrito directamente
+en el código: no hace falta un catálogo `es`. `install_i18n()` liga el dominio `telegraph-writer` a la carpeta
+`i18n/` (junto al script) y se llama una sola vez, al arrancar, antes de construir cualquier texto; las
+constantes de módulo no pueden traducirse (se evaluarían antes de esa llamada), así que cada texto se envuelve en
+`_()`/`ngettext()` en el punto donde se usa, nunca en una asignación de nivel de módulo. Los catálogos se generan
+con `xgettext`/`msgfmt` a partir de `po/*.po` (ver [Instalación y configuración](es-01-4-instalacion-configuracion)
+y `po/README.md`); el `.mo` compilado no se versiona.
+
 Ver también: [Solución de problemas](es-01-7-solucion-problemas), [Glosario](es-01-8-glosario).

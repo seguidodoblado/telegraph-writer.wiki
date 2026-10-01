@@ -13,6 +13,21 @@ sudo apt install ./telegraph-writer_<versión>_all.deb
 `gir1.2-webkit-6.0` para el panel de vista previa; sin él, la aplicación funciona igual y la vista previa se abre
 en el navegador. Con `apt install --no-install-recommends` no se instala.
 
+## Idioma
+
+La aplicación sigue el idioma del sistema (o la variable `$LANGUAGE`, para forzarlo sin cambiar la configuración
+general): español, el idioma en el que está escrito el código, y como único idioma adicional por ahora, inglés.
+
+```bash
+LANGUAGE=en python3 telegraph_writer.py   # o, instalada: LANGUAGE=en telegraph-writer
+```
+
+Si tu idioma no tiene traducción todavía, la aplicación se ve en español (gettext deja el texto tal cual cuando
+no encuentra catálogo). Añadir un idioma o una cadena nueva se explica en [`po/README.md`](https://github.com/seguidodoblado/telegraph-writer/blob/main/po/README.md) del repositorio; en resumen:
+`./i18n-extract.sh` regenera la plantilla y actualiza los `.po`, se traduce a mano, y `./i18n-compile.sh` genera
+los `.mo` (necesita el paquete `gettext`: `sudo apt install gettext`). `build-deb.sh` ya llama a
+`i18n-compile.sh`, así que el paquete siempre lleva las traducciones compiladas.
+
 ## Entorno de desarrollo
 
 Dependencias del sistema (Debian/Ubuntu/Mint):

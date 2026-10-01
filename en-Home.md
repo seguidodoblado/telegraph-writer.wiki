@@ -27,6 +27,8 @@ on Telegra.ph.
 - **Images**: uploads a local image to [Catbox](https://catbox.moe/) and inserts it into the article, since
   Telegra.ph has disabled new uploads.
 - **Light and dark theme**, with the matching system icons in each.
+- **Available in Spanish and English**, following the system's language (or `$LANGUAGE`); see
+  [Installation & Setup](en-01-4-installation-and-setup).
 
 ---
 

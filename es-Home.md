@@ -27,6 +27,8 @@ Telegra.ph.
 - **Imágenes**: sube una imagen local a [Catbox](https://catbox.moe/) y la inserta en el artículo, porque
   Telegra.ph tiene deshabilitadas las subidas nuevas.
 - **Tema claro y oscuro**, con los iconos del sistema en cada uno.
+- **Disponible en español e inglés**, según el idioma del sistema (o `$LANGUAGE`); ver [Instalación y
+  configuración](es-01-4-instalacion-configuracion).
 
 ---
 

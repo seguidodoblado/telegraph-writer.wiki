@@ -13,6 +13,21 @@ sudo apt install ./telegraph-writer_<version>_all.deb
 `gir1.2-webkit-6.0` for the preview panel; without it the app still works, and the preview opens in the browser
 instead. `apt install --no-install-recommends` skips it.
 
+## Language
+
+The app follows the system's language (or the `$LANGUAGE` variable, to force it without changing the overall
+locale): Spanish, the language the code is written in, and, as the only additional language for now, English.
+
+```bash
+LANGUAGE=en python3 telegraph_writer.py   # or, installed: LANGUAGE=en telegraph-writer
+```
+
+If your language doesn't have a translation yet, the app shows up in Spanish (gettext leaves the text as-is when
+it finds no catalog). Adding a language or a new string is explained in [`po/README.md`](https://github.com/seguidodoblado/telegraph-writer/blob/main/po/README.md) in the repository; in short:
+`./i18n-extract.sh` regenerates the template and updates the `.po` files, translate them by hand, and
+`./i18n-compile.sh` builds the `.mo` files (needs the `gettext` package: `sudo apt install gettext`).
+`build-deb.sh` already calls `i18n-compile.sh`, so the package always ships the compiled translations.
+
 ## Development environment
 
 System dependencies (Debian/Ubuntu/Mint):

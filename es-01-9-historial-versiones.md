@@ -4,7 +4,7 @@ Este es un resumen de los hitos principales. El detalle completo, versión a ver
 [`debian/changelog`](https://github.com/seguidodoblado/telegraph-writer/blob/main/debian/changelog) del
 repositorio.
 
-## Versión actual: 2.5.1 (2026-09-27)
+## Versión actual: 2.7.0 (2026-10-02)
 
 ## Hitos principales
 
@@ -26,5 +26,10 @@ repositorio.
   botones **Publicar** (verde) y **Actualizar** (azul), este último deshabilitado hasta que el artículo esté
   publicado.
 - **2.5.1** — El diálogo «Acerca de» pasa a ser la ventana estándar de GNOME.
+- **2.6.0** — Barra de formato Markdown sobre el editor (negrita, cursiva, tachado, subrayado, título, listas,
+  cita, código, enlace), portada de Bloguero; tachado y subrayado son nuevos en el dialecto Markdown de la
+  aplicación, con su propio nodo en Telegra.ph.
+- **2.7.0** — La interfaz se puede traducir (`gettext`): el español sigue siendo el idioma fuente y se añade el
+  inglés como primer idioma traducido, con pluralización real para los contadores (artículos, vistas).
 
 Ver también: [Solución de problemas](es-01-7-solucion-problemas).

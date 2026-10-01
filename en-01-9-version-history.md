@@ -4,7 +4,7 @@ This is a summary of the main milestones. Full, version-by-version detail is in
 [`debian/changelog`](https://github.com/seguidodoblado/telegraph-writer/blob/main/debian/changelog) in the
 repository.
 
-## Current version: 2.5.1 (2026-09-27)
+## Current version: 2.7.0 (2026-10-02)
 
 ## Main milestones
 
@@ -24,5 +24,10 @@ repository.
 - **2.5.0** — The preview becomes a WebKit panel next to the editor, updating live while typing; **Publish**
   (green) and **Update** (blue) buttons, the latter disabled until the article is published.
 - **2.5.1** — The About dialog is now the standard GNOME window.
+- **2.6.0** — A Markdown formatting toolbar above the editor (bold, italics, strikethrough, underline,
+  heading, lists, quote, code, link), ported from Bloguero; strikethrough and underline are new to the app's
+  Markdown dialect, each with its own Telegra.ph node.
+- **2.7.0** — The UI can be translated (`gettext`): Spanish stays the source language, with English added as
+  the first translated language and real pluralization for counts (articles, views).
 
 See also: [Troubleshooting](en-01-7-troubleshooting).
