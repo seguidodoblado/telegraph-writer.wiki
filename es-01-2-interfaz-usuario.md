@@ -23,6 +23,9 @@ Nuevo, Abrir, Guardar, Insertar imagen y Ajustes, con icono y etiqueta.
 ## Editor
 
 - Campo de **título** y editor de texto para el Markdown, con ajuste de línea.
+- Una barra de formato sobre el editor: negrita, cursiva, tachado, subrayado, título (alterna H1/H2/normal),
+  lista con viñetas, lista numerada, cita, código y enlace. Cada botón aplica la sintaxis Markdown
+  correspondiente al texto seleccionado (o la inserta en el cursor).
 - Tres botones bajo el editor: **Vista previa**, **Publicar** (verde) y **Actualizar** (azul, deshabilitado hasta
   que el artículo esté publicado).
 

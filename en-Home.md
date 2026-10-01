@@ -21,7 +21,8 @@ on Telegra.ph.
   one, without risking a duplicate.
 - **Live preview**: a panel next to the editor (WebKit) shows the article exactly as it will look on Telegra.ph,
   and updates while you type.
-- **Markdown essentials**: headings, bold, italics, links, images, lists, quotes, code and horizontal rules.
+- **Markdown essentials**: headings, bold, italics, strikethrough, underline, links, images, lists, quotes, code
+  and horizontal rules, with a formatting toolbar above the editor.
 - **Local drafts**: every article can be saved as a `.md` file on your machine, in addition to Telegra.ph.
 - **Images**: uploads a local image to [Catbox](https://catbox.moe/) and inserts it into the article, since
   Telegra.ph has disabled new uploads.

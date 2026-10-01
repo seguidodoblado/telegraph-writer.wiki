@@ -25,8 +25,9 @@ so that loading an article and publishing it again doesn't lose structure:
 
 - **Markdown → nodes**: every line of text is a paragraph; `#`/`##` are headings (Telegra.ph only supports two
   levels); `>` are quotes; `-`/`*`/`+` and `1.` are lists; fenced blocks between ```` ``` ```` aren't interpreted;
-  `---` is a horizontal rule. Within a line, bold, italics, code, links and images are recognized, without nested
-  marks.
+  `---` is a horizontal rule. Within a line, bold, italics, strikethrough (`~~…~~`), underline (`__…__`), code,
+  links and images are recognized, without nested marks. Strikethrough and underline map directly to
+  Telegra.ph's own `s` and `u` nodes.
 - **Nodes → Markdown**: loading a remote article rebuilds the corresponding Markdown. Each block (paragraph,
   heading, list, quote, code…) is separated from the next by a blank line; lines within the same list, quote or
   code block stay together. Telegra.ph doesn't store the original article's blank lines — a paragraph separated

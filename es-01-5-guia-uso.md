@@ -23,16 +23,25 @@ Cada línea de texto es un párrafo (las líneas en blanco se ignoran al escribi
 
 - encabezados: `# Título` (grande) y `## Subtítulo` (los niveles `###` a `######` también salen como subtítulo,
   por las limitaciones del formato de Telegra.ph);
-- **negrita** (`**…**`), *cursiva* (`*…*`), `código` (`` `…` ``), enlaces (`[texto](URL)`) e imágenes
-  (`![](URL)`); no se pueden anidar (por ejemplo, un enlace dentro de una negrita);
+- **negrita** (`**…**`), *cursiva* (`*…*`), ~~tachado~~ (`~~…~~`), __subrayado__ (`__…__`), `código`
+  (`` `…` ``), enlaces (`[texto](URL)`) e imágenes (`![](URL)`); no se pueden anidar (por ejemplo, un
+  enlace dentro de una negrita);
 - citas (`> …`);
 - listas con viñetas (`-`, `*` o `+`) y numeradas (`1.`);
 - bloques de código entre líneas ```` ``` ```` y líneas horizontales (`---`).
 
 Al cargar un artículo de la barra lateral se reconstruye el mismo Markdown, conservando enlaces, negritas,
-cursivas y niveles de encabezado. Los bloques se separan con una línea en blanco (las líneas de una misma lista,
-cita o bloque de código quedan juntas); Telegra.ph no guarda las líneas en blanco del original, así que no se
-recupera tu maquetación exacta. Volver a **Publicar** o **Actualizar** genera los mismos bloques que antes.
+cursivas, tachados, subrayados y niveles de encabezado. Los bloques se separan con una línea en blanco (las
+líneas de una misma lista, cita o bloque de código quedan juntas); Telegra.ph no guarda las líneas en blanco del
+original, así que no se recupera tu maquetación exacta. Volver a **Publicar** o **Actualizar** genera los mismos
+bloques que antes.
+
+## Barra de formato
+
+Sobre el editor hay una barra de botones que aplican la sintaxis Markdown correspondiente sobre el texto
+seleccionado (o la insertan en el cursor si no hay selección): negrita, cursiva, tachado, subrayado, título
+(alterna H1/H2/normal), lista con viñetas, lista numerada, cita, código y enlace. No sustituye al editor de
+texto: solo escribe la sintaxis Markdown por ti.
 
 ## Vista previa
 

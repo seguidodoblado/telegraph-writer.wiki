@@ -25,8 +25,9 @@ que cargar un artículo y volver a publicarlo no pierda estructura:
 
 - **Markdown → nodos**: cada línea de texto es un párrafo; `#`/`##` son encabezados (Telegra.ph solo admite dos
   niveles); `>` son citas; `-`/`*`/`+` y `1.` son listas; los bloques entre ```` ``` ```` no se interpretan; `---`
-  es una línea horizontal. Dentro de una línea se reconocen negrita, cursiva, código, enlaces e imágenes, sin
-  anidar marcas.
+  es una línea horizontal. Dentro de una línea se reconocen negrita, cursiva, tachado (`~~…~~`), subrayado
+  (`__…__`), código, enlaces e imágenes, sin anidar marcas. Tachado y subrayado se corresponden con los nodos
+  nativos `s` y `u` de Telegra.ph.
 - **Nodos → Markdown**: al cargar un artículo remoto se reconstruye el Markdown correspondiente. Cada bloque
   (párrafo, encabezado, lista, cita, código…) se separa del siguiente con una línea en blanco; las líneas de una
   misma lista, cita o bloque de código quedan juntas. Telegra.ph no guarda las líneas en blanco del artículo

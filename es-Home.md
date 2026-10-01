@@ -21,8 +21,8 @@ Telegra.ph.
   sin arriesgarte a duplicarlo.
 - **Vista previa en vivo**: un panel junto al editor (WebKit) muestra el artículo tal como quedará en Telegra.ph,
   y se actualiza mientras escribes.
-- **Markdown con lo esencial**: encabezados, negrita, cursiva, enlaces, imágenes, listas, citas, código y líneas
-  horizontales.
+- **Markdown con lo esencial**: encabezados, negrita, cursiva, tachado, subrayado, enlaces, imágenes, listas,
+  citas, código y líneas horizontales, con una barra de formato sobre el editor.
 - **Borradores locales**: cada artículo se puede guardar como un `.md` en tu equipo, además de en Telegra.ph.
 - **Imágenes**: sube una imagen local a [Catbox](https://catbox.moe/) y la inserta en el artículo, porque
   Telegra.ph tiene deshabilitadas las subidas nuevas.

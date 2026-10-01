@@ -23,6 +23,9 @@ New, Open, Save, Insert image and Settings, each with an icon and a label.
 ## Editor
 
 - A **title** field and a text editor for the Markdown, with line wrapping.
+- A formatting toolbar above the editor: bold, italics, strikethrough, underline, heading (cycles
+  H1/H2/normal), bulleted list, numbered list, quote, code and link. Each button applies the corresponding
+  Markdown syntax to the selected text (or inserts it at the cursor).
 - Three buttons under the editor: **Preview**, **Publish** (green) and **Update** (blue, disabled until the
   article is published).
 

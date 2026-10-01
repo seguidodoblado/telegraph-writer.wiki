@@ -23,16 +23,25 @@ Every line of text is a paragraph (blank lines are ignored while typing). Recogn
 
 - headings: `# Title` (large) and `## Subtitle` (levels `###` to `######` also render as a subtitle, due to
   Telegra.ph's format limits);
-- **bold** (`**…**`), *italics* (`*…*`), `code` (`` `…` ``), links (`[text](URL)`) and images (`![](URL)`); these
-  can't be nested (a link inside bold text, for example);
+- **bold** (`**…**`), *italics* (`*…*`), ~~strikethrough~~ (`~~…~~`), __underline__ (`__…__`), `code`
+  (`` `…` ``), links (`[text](URL)`) and images (`![](URL)`); these can't be nested (a link inside bold
+  text, for example);
 - quotes (`> …`);
 - bulleted (`-`, `*` or `+`) and numbered (`1.`) lists;
 - code blocks fenced with ```` ``` ```` and horizontal rules (`---`).
 
-Loading an article from the sidebar rebuilds the same Markdown, keeping links, bold, italics and heading levels.
+Loading an article from the sidebar rebuilds the same Markdown, keeping links, bold, italics, strikethrough,
+underline and heading levels.
 Blocks are separated by a blank line (lines within the same list, quote or code block stay together); Telegra.ph
 doesn't store the original's blank lines, so your exact layout isn't recovered. Publishing or updating again
 produces the same blocks as before.
+
+## Formatting toolbar
+
+Above the editor there's a row of buttons that apply the corresponding Markdown syntax to the selected text
+(or insert it at the cursor if nothing is selected): bold, italics, strikethrough, underline, heading (cycles
+H1/H2/normal), bulleted list, numbered list, quote, code and link. It doesn't replace the text editor: it just
+types the Markdown syntax for you.
 
 ## Preview
 
