@@ -48,10 +48,16 @@ Specifications](en-01-3-technical-specifications).
 Expected: GTK doesn't repaint an already-presented window on Cinnamon/Mint when `gtk-theme-name` changes on the
 fly, so the app restarts its process to apply the theme. The unsaved draft is recovered automatically on restart.
 
+## The language doesn't change, or "System" shows another language
+
+The language is applied on restart: after saving in **Settings**, the app closes and reopens by itself, keeping the
+unsaved draft. With "System" it uses the desktop's language or `$LANGUAGE`; if you have `$LANGUAGE` set in your
+environment, that value wins over the desktop's.
+
 ## Generic icon in the launcher
 
-`telegraph-writer.svg` must sit next to `telegraph_writer.py` when running from source (in the installed package
-it lives in `/opt/telegraph-writer` and the icon is registered in the system's icon theme).
+`telegraph-writer.svg` must be at the repository root when running from source (in the installed package the icon
+is registered in the system's icon theme, under `/usr/share/icons/hicolor/scalable/apps`).
 
 ## Other known limitations
 

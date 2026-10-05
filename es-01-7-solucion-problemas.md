@@ -50,10 +50,16 @@ Es esperado: GTK no repinta una ventana ya presentada en Cinnamon/Mint al cambia
 así que la aplicación reinicia el proceso para aplicar el tema. El borrador sin guardar se recupera solo al
 volver a arrancar.
 
+## El idioma no cambia o vuelve a «Sistema» con otro idioma
+
+El idioma se aplica al reiniciar: tras guardar en **Ajustes**, la aplicación se cierra y se vuelve a abrir sola,
+conservando el borrador sin guardar. Con «Sistema» se usa el idioma del escritorio o `$LANGUAGE`; si tienes
+`$LANGUAGE` definido en tu entorno, ese valor manda sobre el del escritorio.
+
 ## Icono genérico en el lanzador
 
-`telegraph-writer.svg` debe acompañar a `telegraph_writer.py` cuando se ejecuta desde el código fuente (en el
-paquete instalado queda en `/opt/telegraph-writer` y el icono se registra en el tema de iconos del sistema).
+`telegraph-writer.svg` debe estar en la raíz del repositorio cuando se ejecuta desde el código fuente (en el
+paquete instalado el icono se registra en el tema de iconos del sistema, en `/usr/share/icons/hicolor/scalable/apps`).
 
 ## Otras limitaciones conocidas
 

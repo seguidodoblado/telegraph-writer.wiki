@@ -2,7 +2,7 @@
 
 ## Telegra.ph API
 
-All communication with Telegra.ph goes through a single entry point (`telegraph_api()`): POST requests encoded
+All communication with Telegra.ph goes through a single entry point (`telegraph_api()`, in `telegraph.py`): POST requests encoded
 as `application/x-www-form-urlencoded`, with a 30-second timeout. Five methods are used:
 
 | Method | Use |
@@ -59,9 +59,10 @@ hosted externally: they're not part of the local Markdown draft or of any backup
 
 ## Light and dark theme
 
-`theme_variant(name, dark)` derives the sibling GTK theme from the system's XSETTINGS theme: with Linux Mint
+`theme_variant(name, dark)` (`ui/theming.py`) derives the sibling GTK theme from the system's XSETTINGS theme: with Linux Mint
 themes it follows the `Mint-Y-Dark-<Accent>` convention; with any other it adds or strips the `-dark` suffix
-(`Adwaita` ↔ `Adwaita-dark`). Changing `gtk-theme-name` on the fly doesn't repaint an already-presented window on
+(`Adwaita` ↔ `Adwaita-dark`). The choice has three states (`dark_mode`: `None` follows the system, `True` dark, `False` light) and is applied
+before the window is created. Changing `gtk-theme-name` on the fly doesn't repaint an already-presented window on
 Cinnamon/Mint, so switching themes **restarts the app's process**, first saving the current draft in the
 configuration to recover it on startup.
 
@@ -78,11 +79,17 @@ in a loaded article is lost the next time it's **updated**.
 ## Translations
 
 The UI uses `gettext` (Python's standard library), with Spanish as the source language written directly in the
-code: no `es` catalog is needed. `install_i18n()` binds the `telegraph-writer` domain to the `i18n/` folder (next
-to the script) and is called once, at startup, before any text is built; module-level constants can't be
-translated (they would be evaluated before that call), so every string is wrapped in `_()`/`ngettext()` right
-where it's used, never in a module-level assignment. Catalogs are built with `xgettext`/`msgfmt` from `po/*.po`
-(see [Installation & Setup](en-01-4-installation-and-setup) and `po/README.md`); the compiled `.mo` isn't
-versioned.
+code: no `es` catalog is needed. `i18n.install()` (in `i18n/__init__.py`) binds the `telegraph-writer` domain to
+the package's `i18n/` folder and is called once, at startup (`__main__.py`), before any text is built;
+module-level constants can't be translated (they would be evaluated before that call), so every string is wrapped
+in `_()`/`ngettext()` right where it's used, never in a module-level assignment. Catalogs are built with
+`xgettext`/`msgfmt` from `po/*.po` (see [Installation & Setup](en-01-4-installation-and-setup) and
+`po/README.md`); the compiled `.mo` isn't versioned.
+
+**Language selector.** The language is chosen in Settings and saved in `config.json` (`language`: `es`, `en` or
+absent for "System"). `__main__.py` turns it into `$LANGUAGE` before installing the translations; with "System" it
+restores the original `$LANGUAGE`, which it saved the first time in `TELEGRAPH_WRITER_SYSTEM_LANGUAGE`. When it
+changes, the app restarts with `subprocess.Popen(["/proc/self/exe", "-m", "telegraph_writer"])` and quits (an
+`os.execv` would leave the D-Bus instance registered and the new process would exit without a window).
 
 See also: [Troubleshooting](en-01-7-troubleshooting), [Glossary](en-01-8-glossary).

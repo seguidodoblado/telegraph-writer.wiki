@@ -1,6 +1,6 @@
 # Telegraph Writer
 
-Aplicación de escritorio (GTK 4 + PyGObject, interfaz en español) para crear, editar y publicar artículos en
+Aplicación de escritorio (GTK 4 + PyGObject, interfaz en español e inglés) para crear, editar y publicar artículos en
 [Telegra.ph](https://telegra.ph/) escribiendo Markdown.
 
 ---
@@ -27,7 +27,7 @@ Telegra.ph.
 - **Imágenes**: sube una imagen local a [Catbox](https://catbox.moe/) y la inserta en el artículo, porque
   Telegra.ph tiene deshabilitadas las subidas nuevas.
 - **Tema claro y oscuro**, con los iconos del sistema en cada uno.
-- **Disponible en español e inglés**, según el idioma del sistema (o `$LANGUAGE`); ver [Instalación y
+- **Disponible en español e inglés**: se elige en Ajustes (Sistema, Español o English) o sigue el idioma del sistema (o `$LANGUAGE`); ver [Instalación y
   configuración](es-01-4-instalacion-configuracion).
 
 ---
@@ -59,13 +59,13 @@ Telegra.ph.
 
 El proyecto es personal, pero el código es público. Los informes de fallos y las propuestas pueden abrirse como
 [issues en GitHub](https://github.com/seguidodoblado/telegraph-writer/issues); el código se acepta como *pull
-requests*. Consulta `CONTRIBUTING.md` en el repositorio.
+requests*. Consulta `CONTRIBUTING.md` en el repositorio y la [política de privacidad](https://github.com/seguidodoblado/telegraph-writer/blob/main/PRIVACY.md).
 
 ---
 
 ## 📄 Licencia
 
-Este proyecto se distribuye bajo la GNU General Public License, versión 3 (`LICENSE` en el repositorio).
+Este proyecto se distribuye bajo la GNU General Public License, versión 3 o posterior (`LICENSE` en el repositorio).
 
 ---
 
@@ -83,4 +83,4 @@ Consulta [Historial de versiones](es-01-9-historial-versiones) o `debian/changel
 
 ---
 
-**Última actualización**: 2026-09-30
+**Última actualización**: 2026-10-05

@@ -1,6 +1,7 @@
 # Version History
 
 This is a summary of the main milestones. Full, version-by-version detail is in
+[`CHANGELOG.md`](https://github.com/seguidodoblado/telegraph-writer/blob/main/CHANGELOG.md) and
 [`debian/changelog`](https://github.com/seguidodoblado/telegraph-writer/blob/main/debian/changelog) in the
 repository.
 
@@ -29,5 +30,12 @@ repository.
   Markdown dialect, each with its own Telegra.ph node.
 - **2.7.0** — The UI can be translated (`gettext`): Spanish stays the source language, with English added as
   the first translated language and real pluralization for counts (articles, views).
+
+## Unreleased (on `main`)
+
+- Project standardisation: code in `src/telegraph_writer/` with the UI in `ui/`, `pytest` and `ruff`, CI and CD,
+  language selector in Settings, System/Light/Dark theme, packaging under `/usr/share` with manual pages, GPL-3.0
+  or later license and Spanish and English documents (privacy policy included). See
+  [`CHANGELOG.md`](https://github.com/seguidodoblado/telegraph-writer/blob/main/CHANGELOG.md).
 
 See also: [Troubleshooting](en-01-7-troubleshooting).

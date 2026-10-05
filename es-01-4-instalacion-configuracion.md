@@ -9,17 +9,20 @@ instálalo:
 sudo apt install ./telegraph-writer_<versión>_all.deb
 ```
 
+El paquete instala la aplicación en `/usr/share/telegraph-writer` y el lanzador en `/usr/bin/telegraph-writer`.
 `apt` instala por defecto `python3`, `python3-gi` y `gir1.2-gtk-4.0` (≥ 4.12), y **recomienda**
 `gir1.2-webkit-6.0` para el panel de vista previa; sin él, la aplicación funciona igual y la vista previa se abre
 en el navegador. Con `apt install --no-install-recommends` no se instala.
 
 ## Idioma
 
-La aplicación sigue el idioma del sistema (o la variable `$LANGUAGE`, para forzarlo sin cambiar la configuración
-general): español, el idioma en el que está escrito el código, y como único idioma adicional por ahora, inglés.
+El idioma se elige en **Ajustes → Idioma** (Sistema, Español o English) y se aplica reiniciando la aplicación, que
+conserva el borrador sin guardar. Con «Sistema» sigue el idioma del escritorio o la variable `$LANGUAGE`, que
+además permite forzarlo sin cambiar la configuración: español, el idioma en el que está escrito el código, y como
+único idioma adicional por ahora, inglés.
 
 ```bash
-LANGUAGE=en python3 telegraph_writer.py   # o, instalada: LANGUAGE=en telegraph-writer
+LANGUAGE=en telegraph-writer   # instalada; desde el código: LANGUAGE=en PYTHONPATH=src python3 -m telegraph_writer
 ```
 
 Si tu idioma no tiene traducción todavía, la aplicación se ve en español (gettext deja el texto tal cual cuando
@@ -36,13 +39,18 @@ Dependencias del sistema (Debian/Ubuntu/Mint):
 sudo apt install python3 python3-gi gir1.2-gtk-4.0 gir1.2-webkit-6.0
 ```
 
-No hay entorno virtual ni dependencias de Python fuera de la biblioteca estándar: se ejecuta directamente.
+Dependencias de desarrollo (pruebas y estilo) en un entorno virtual que ve los paquetes del sistema:
 
 ```bash
 git clone https://github.com/seguidodoblado/telegraph-writer.git
 cd telegraph-writer
-python3 telegraph_writer.py
+python3 -m venv --system-site-packages .venv
+.venv/bin/pip install pytest ruff
+sh i18n-compile.sh   # compila las traducciones (necesita gettext)
+PYTHONPATH=src python3 -m telegraph_writer
 ```
+
+La aplicación no tiene dependencias de Python fuera de la biblioteca estándar y PyGObject.
 
 El código también está en [GitLab](https://gitlab.com/seguidodoblado/telegraph-writer) como espejo.
 
@@ -80,11 +88,18 @@ código.
 ## Comprobaciones (para contribuir)
 
 ```bash
-python3 -m unittest discover -s tests
+.venv/bin/ruff check .
+sh i18n-compile.sh && xvfb-run -a .venv/bin/pytest -q
+./build-deb.sh && lintian --fail-on error ../telegraph-writer_*_all.deb
 ```
 
-Las pruebas cubren las funciones que no dependen de la ventana (conversión Markdown ↔ nodos, temas, iconos,
-vista previa, paginación…) y no abren ventana ni usan la red. Lo que sí depende de la ventana (el panel WebKit,
-los colores de los botones, los diálogos) se comprueba a mano en pantalla, en modo claro y oscuro.
+Son las mismas comprobaciones que ejecuta el CI (`ci.yml`: ruff y pytest; después, el `.deb` y lintian). Las
+pruebas cubren las funciones que no dependen de la ventana (conversión Markdown ↔ nodos, temas, iconos, vista
+previa, paginación, ajustes y traducciones) y no usan la red; `xvfb-run` es necesario solo si hay pantalla
+virtual disponible para las pruebas que crean widgets de GTK. Lo que sí depende de la ventana (el panel WebKit, los
+colores de los botones, los diálogos) se comprueba a mano en pantalla, en modo claro y oscuro.
+
+Al subir una etiqueta `vX.Y.Z`, `cd.yml` ejecuta antes el CI y, solo si pasa, deja una release en borrador con el
+mismo `.deb` que construyó el CI.
 
 Ver también: [Guía de uso](es-01-5-guia-uso), [Estructura de archivos](es-01-6-estructura-archivos).

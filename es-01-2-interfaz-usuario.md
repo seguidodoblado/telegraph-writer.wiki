@@ -4,7 +4,7 @@
 
 - **Archivo**: Nuevo, Abrir y Guardar (también en la barra de herramientas).
 - **Telegra.ph**: Publicar, Actualizar y Abrir artículo en navegador.
-- **Tema**: Claro y Oscuro (ver [Tema claro y oscuro](#tema-claro-y-oscuro)).
+- **Tema**: Sistema, Claro y Oscuro (ver [Tema claro y oscuro](#tema-claro-y-oscuro)).
 - **Ayuda**: Acerca de.
 
 ## Barra de herramientas
@@ -40,23 +40,25 @@ lugar.
 
 ## Diálogo Ajustes
 
-Access token de Telegra.ph, botón **Comprobar conexión**, y la carpeta donde se guardan los borradores locales
-(por defecto `~/Telegra.ph`).
+Access token de Telegra.ph, botón **Comprobar conexión**, la carpeta donde se guardan los borradores locales
+(por defecto `~/Telegra.ph`) y el **idioma** de la interfaz (Sistema, Español o English). El idioma se aplica
+reiniciando la aplicación, que conserva el borrador sin guardar; «Sistema» sigue el idioma del escritorio o
+`$LANGUAGE`.
 
 ## Diálogo Acerca de
 
 La ventana estándar de GNOME: nombre, versión, descripción, enlace al repositorio, autor, copyright, los
-servicios de terceros que usa la aplicación (Telegra.ph y Catbox) y la nota de licencia GPL-3.
+servicios de terceros que usa la aplicación (Telegra.ph y Catbox) y la licencia GPL-3.0 o posterior (la predefinida de GTK, con el autor como enlace al correo).
 
 ## Tema claro y oscuro
 
-El menú **Tema** cambia entre el tema GTK claro y oscuro hermano del que tenga el sistema, conservando el color de
-acento. Como GTK no repinta una ventana ya presentada en Cinnamon/Mint, cambiar de tema reinicia el proceso de la
-aplicación: el título, el texto sin guardar y si el panel de vista previa estaba abierto se recuperan solos al
-volver a arrancar.
+El menú **Tema** ofrece **Sistema**, **Claro** y **Oscuro**. «Claro» y «Oscuro» cambian al tema GTK hermano del que
+tenga el sistema, conservando el color de acento; «Sistema» sigue el tema del escritorio. La elección se guarda en
+`config.json` (`dark_mode`) y se aplica al arrancar, antes de crear la ventana. Como GTK no repinta una ventana ya
+presentada en Cinnamon/Mint, cambiar de tema reinicia el proceso de la aplicación: el título, el texto sin guardar
+y si el panel de vista previa estaba abierto se recuperan solos al volver a arrancar.
 
 En modo oscuro, los botones y menús usan los iconos simbólicos monocromos del tema de iconos (los que terminan en
-`-symbolic`); en modo claro se conservan los iconos de color de siempre. Si no hay preferencia guardada, se sigue
-el tema del sistema al arrancar.
+`-symbolic`); en modo claro se conservan los iconos de color de siempre.
 
 Ver también: [Guía de uso](es-01-5-guia-uso).

@@ -1,6 +1,6 @@
 # Telegraph Writer
 
-Desktop application (GTK 4 + PyGObject, Spanish-language interface) to create, edit and publish articles on
+Desktop application (GTK 4 + PyGObject, interface in Spanish and English) to create, edit and publish articles on
 [Telegra.ph](https://telegra.ph/) by writing Markdown.
 
 ---
@@ -27,7 +27,7 @@ on Telegra.ph.
 - **Images**: uploads a local image to [Catbox](https://catbox.moe/) and inserts it into the article, since
   Telegra.ph has disabled new uploads.
 - **Light and dark theme**, with the matching system icons in each.
-- **Available in Spanish and English**, following the system's language (or `$LANGUAGE`); see
+- **Available in Spanish and English**: chosen in Settings (System, Español or English) or following the system's language (or `$LANGUAGE`); see
   [Installation & Setup](en-01-4-installation-and-setup).
 
 ---
@@ -59,13 +59,13 @@ on Telegra.ph.
 
 This is a personal project, but the code is public. Bug reports and proposals can be opened as
 [GitHub issues](https://github.com/seguidodoblado/telegraph-writer/issues); code is welcome as pull requests. See
-`CONTRIBUTING.md` in the repository.
+`CONTRIBUTING.md` in the repository and the [privacy policy](https://github.com/seguidodoblado/telegraph-writer/blob/main/PRIVACY.en.md).
 
 ---
 
 ## 📄 License
 
-This project is distributed under the GNU General Public License, version 3 (`LICENSE` in the repository).
+This project is distributed under the GNU General Public License, version 3 or later (`LICENSE` in the repository).
 
 ---
 
@@ -83,4 +83,4 @@ See [Version History](en-01-9-version-history) or `debian/changelog` in the repo
 
 ---
 
-**Last updated**: 2026-09-30
+**Last updated**: 2026-10-05

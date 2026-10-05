@@ -1,6 +1,7 @@
 # Historial de versiones
 
 Este es un resumen de los hitos principales. El detalle completo, versión a versión, está en
+[`CHANGELOG.md`](https://github.com/seguidodoblado/telegraph-writer/blob/main/CHANGELOG.md) y
 [`debian/changelog`](https://github.com/seguidodoblado/telegraph-writer/blob/main/debian/changelog) del
 repositorio.
 
@@ -31,5 +32,12 @@ repositorio.
   aplicación, con su propio nodo en Telegra.ph.
 - **2.7.0** — La interfaz se puede traducir (`gettext`): el español sigue siendo el idioma fuente y se añade el
   inglés como primer idioma traducido, con pluralización real para los contadores (artículos, vistas).
+
+## Sin publicar (en `main`)
+
+- Estandarización del proyecto: código en `src/telegraph_writer/` con la interfaz en `ui/`, `pytest` y `ruff`, CI y CD,
+  selector de idioma en Ajustes, tema Sistema/Claro/Oscuro, empaquetado en `/usr/share` con manuales, licencia
+  GPL-3.0 o posterior y documentos en español e inglés (política de privacidad incluida). Ver
+  [`CHANGELOG.md`](https://github.com/seguidodoblado/telegraph-writer/blob/main/CHANGELOG.md).
 
 Ver también: [Solución de problemas](es-01-7-solucion-problemas).
