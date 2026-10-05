@@ -62,7 +62,7 @@ telegraph-writer/
 │   ├── ci.yml              # ruff, pytest and .deb with lintian (also reusable from cd.yml)
 │   └── cd.yml              # On a vX.Y.Z tag: CI and, if it passes, a draft release with the CI's .deb
 ├── docs/screenshot.png     # Screenshot used in the README
-├── LICENSE                 # GPL-3.0 or later
+├── COPYING                 # GPL-3.0 or later
 ├── README.md, README.en.md # Project overview, in Spanish and English
 ├── CHANGELOG.md            # Change log by version
 ├── PRIVACY.md, PRIVACY.en.md  # Privacy policy

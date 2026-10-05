@@ -65,7 +65,7 @@ This is a personal project, but the code is public. Bug reports and proposals ca
 
 ## 📄 License
 
-This project is distributed under the GNU General Public License, version 3 or later (`LICENSE` in the repository).
+This project is distributed under the GNU General Public License, version 3 or later (`COPYING` in the repository).
 
 ---
 

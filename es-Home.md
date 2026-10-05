@@ -65,7 +65,7 @@ requests*. Consulta `CONTRIBUTING.md` en el repositorio y la [política de priva
 
 ## 📄 Licencia
 
-Este proyecto se distribuye bajo la GNU General Public License, versión 3 o posterior (`LICENSE` en el repositorio).
+Este proyecto se distribuye bajo la GNU General Public License, versión 3 o posterior (`COPYING` en el repositorio).
 
 ---
 
