@@ -59,7 +59,7 @@ on Telegra.ph.
 
 This is a personal project, but the code is public. Bug reports and proposals can be opened as
 [GitHub issues](https://github.com/seguidodoblado/telegraph-writer/issues); code is welcome as pull requests. See
-`CONTRIBUTING.md` in the repository and the [privacy policy](https://github.com/seguidodoblado/telegraph-writer/blob/main/PRIVACY.en.md).
+`CONTRIBUTING.md` in the repository and the [privacy policy](https://github.com/seguidodoblado/telegraph-writer/blob/main/PRIVACY.md#-english).
 
 ---
 

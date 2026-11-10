@@ -63,10 +63,10 @@ telegraph-writer/
 │   └── cd.yml              # Al subir una etiqueta vX.Y.Z: CI y, si pasa, release en borrador con el .deb del CI
 ├── docs/screenshot.png     # Captura para el README
 ├── COPYING                 # GPL-3.0 o posterior
-├── README.md, README.en.md # Presentación del proyecto, en español e inglés
+├── README.md               # Presentación del proyecto, en español e inglés (un solo fichero)
 ├── CHANGELOG.md            # Registro de cambios por versión
-├── PRIVACY.md, PRIVACY.en.md  # Política de privacidad
-└── CONTRIBUTING, SECURITY, SUPPORT (.md y .en.md), CODE_OF_CONDUCT.md (bilingüe)
+├── PRIVACY.md              # Política de privacidad, en español e inglés
+└── CONTRIBUTING.md, SECURITY.md, SUPPORT.md, CODE_OF_CONDUCT.md   # Bilingües, en un solo fichero
 ```
 
 El código se reparte en un paquete con la lógica sin interfaz (`markdown`, `preview`, `telegraph`, `config`, `i18n`,
