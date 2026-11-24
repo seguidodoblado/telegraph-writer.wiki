@@ -27,6 +27,13 @@ los artículos de la cuenta antes de mostrarlos.
 Catbox puede rechazar el archivo; comprueba la extensión (JPG, JPEG, PNG o GIF), el tamaño (menos de 200 MB) y la
 conexión de red.
 
+## Las tildes quedan flotando al escribir
+
+Con IBus 1.5.29 y GTK4, la tecla muerta no se confirma y la tilde queda como pre-edición. Si la sesión usa
+`GTK_IM_MODULE=ibus`, la aplicación lo cambia sola a `simple` (el método de entrada integrado de GTK) al arrancar.
+Tildes, ñ, Compose y el cambio de distribución de teclado siguen funcionando; dentro de la aplicación se pierden los
+motores de IBus que componen caracteres (japonés, chino, coreano…).
+
 ## La vista previa se abre en el navegador y no en un panel
 
 Falta `gir1.2-webkit-6.0`:

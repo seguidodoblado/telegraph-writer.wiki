@@ -26,6 +26,13 @@ every article in the account before showing them.
 Catbox may reject the file; check the extension (JPG, JPEG, PNG or GIF), the size (under 200 MB) and the network
 connection.
 
+## Accents stay floating while typing
+
+With IBus 1.5.29 and GTK4 the dead key is not committed and the accent stays as pre-edit text. If the session uses
+`GTK_IM_MODULE=ibus`, the application switches it to `simple` (GTK's built-in input method) on startup. Accents, ñ,
+Compose and keyboard layout switching keep working; inside the application you lose the IBus engines that compose
+characters (Japanese, Chinese, Korean…).
+
 ## The preview opens in the browser instead of a panel
 
 `gir1.2-webkit-6.0` is missing:

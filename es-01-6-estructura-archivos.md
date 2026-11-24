@@ -44,7 +44,8 @@ telegraph-writer/
 │   ├── test_telegraph.py          # API de Telegra.ph y subida a Catbox, con dobles
 │   ├── test_config.py             # Ajustes: idioma y tema
 │   ├── test_theming.py            # Variantes de tema e iconos
-│   └── test_i18n.py               # Pruebas de las traducciones
+│   ├── test_i18n.py               # Pruebas de las traducciones
+│   └── test_input_method.py       # Método de entrada: IBus pasa a «simple»
 ├── po/
 │   ├── telegraph-writer.pot       # Plantilla de traducción, generada por i18n-extract.sh
 │   ├── en.po                      # Traducción al inglés
