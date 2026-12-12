@@ -63,8 +63,8 @@ environment, that value wins over the desktop's.
 
 ## Generic icon in the launcher
 
-`telegraph-writer.svg` must be at the repository root when running from source (in the installed package the icon
-is registered in the system's icon theme, under `/usr/share/icons/hicolor/scalable/apps`).
+`telegraph-writer.svg` must be at `src/telegraph_writer/assets/` when running from source (in the installed
+package the icon is registered in the system's icon theme, under `/usr/share/icons/hicolor/scalable/apps`).
 
 ## Other known limitations
 

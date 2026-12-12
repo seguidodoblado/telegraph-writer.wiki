@@ -29,6 +29,8 @@ telegraph-writer/
 │   ├── markdown.py         # Conversión Markdown ↔ nodos de Telegra.ph, sin GTK ni red
 │   ├── preview.py          # HTML de la vista previa (mismos nodos que se publican, sin scripts)
 │   ├── telegraph.py        # API de Telegra.ph y subida de imágenes a Catbox
+│   ├── assets/
+│   │   └── telegraph-writer.svg   # Icono del lanzador y del diálogo Acerca de (código fuente)
 │   ├── i18n/
 │   │   ├── __init__.py            # Traducciones con gettext: install(), _() y ngettext()
 │   │   └── en/LC_MESSAGES/        # telegraph-writer.mo compilado (no versionado)
@@ -36,7 +38,6 @@ telegraph-writer/
 │       ├── gui.py          # Ventana principal, lista de artículos, editor, vista previa y diálogos (clase TelegraphWriter)
 │       ├── toolbar.py      # Barra de formato Markdown del editor
 │       └── theming.py      # Tema GTK hermano claro/oscuro y elección de icono
-├── telegraph-writer.svg    # Icono del lanzador y del diálogo Acerca de (código fuente)
 ├── pyproject.toml          # Metadatos, pytest y ruff
 ├── tests/
 │   ├── conftest.py                # Aísla HOME y fija LANGUAGE=es antes de importar el paquete
@@ -45,7 +46,10 @@ telegraph-writer/
 │   ├── test_config.py             # Ajustes: idioma y tema
 │   ├── test_theming.py            # Variantes de tema e iconos
 │   ├── test_i18n.py               # Pruebas de las traducciones
-│   └── test_input_method.py       # Método de entrada: IBus pasa a «simple»
+│   ├── test_input_method.py       # Método de entrada: IBus pasa a «simple»
+│   ├── test_gui.py                # Lanza tests/gui en otro proceso, con servidor X y bus D-Bus propios
+│   └── gui/
+│       └── test_flows.py          # Flujos sobre la ventana real (Gtk.Application), lanzados por test_gui.py
 ├── po/
 │   ├── telegraph-writer.pot       # Plantilla de traducción, generada por i18n-extract.sh
 │   ├── en.po                      # Traducción al inglés
@@ -61,6 +65,7 @@ telegraph-writer/
 ├── build-deb.sh            # Construye el .deb a partir de debian/changelog (compila antes las traducciones)
 ├── .github/workflows/
 │   ├── ci.yml              # ruff, pytest y .deb con lintian (también reutilizable desde cd.yml)
+│   │   # (job «tests»: ruff y pytest sin GTK; job «gui»: tests/gui con X virtual y D-Bus; job «deb»: .deb y lintian)
 │   └── cd.yml              # Al subir una etiqueta vX.Y.Z: CI y, si pasa, release en borrador con el .deb del CI
 ├── docs/screenshot.png     # Captura para el README
 ├── COPYING                 # GPL-3.0 o posterior

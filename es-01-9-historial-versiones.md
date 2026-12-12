@@ -5,7 +5,7 @@ Este es un resumen de los hitos principales. El detalle completo, versión a ver
 [`debian/changelog`](https://github.com/seguidodoblado/telegraph-writer/blob/main/debian/changelog) del
 repositorio.
 
-## Versión actual: 2.7.0 (2026-10-02)
+## Versión actual: 2.7.1 (2026-10-05)
 
 ## Hitos principales
 
@@ -32,12 +32,18 @@ repositorio.
   aplicación, con su propio nodo en Telegra.ph.
 - **2.7.0** — La interfaz se puede traducir (`gettext`): el español sigue siendo el idioma fuente y se añade el
   inglés como primer idioma traducido, con pluralización real para los contadores (artículos, vistas).
+- **2.7.1** — Estandarización del proyecto: código en `src/telegraph_writer/` con la interfaz en `ui/`, `pytest`
+  y `ruff`, CI y CD, selector de idioma en Ajustes, tema Sistema/Claro/Oscuro, empaquetado en `/usr/share` con
+  manuales, licencia GPL-3.0 o posterior y documentos en español e inglés (política de privacidad incluida).
 
 ## Sin publicar (en `main`)
 
-- Estandarización del proyecto: código en `src/telegraph_writer/` con la interfaz en `ui/`, `pytest` y `ruff`, CI y CD,
-  selector de idioma en Ajustes, tema Sistema/Claro/Oscuro, empaquetado en `/usr/share` con manuales, licencia
-  GPL-3.0 o posterior y documentos en español e inglés (política de privacidad incluida). Ver
+- Corrección de las tildes flotantes al escribir con IBus 1.5.29 + GTK4 (cambia a `simple` el método de entrada).
+- Pruebas automáticas de la interfaz (`tests/gui/`), lanzadas en un servidor X y un bus D-Bus propios, en su
+  propio job de CI.
+- Documentos en doble idioma en un único fichero (`CONTRIBUTING`, `PRIVACY`, `README`, `SECURITY`, `SUPPORT`),
+  como ya tenía `CODE_OF_CONDUCT.md`; el logotipo pasa de la raíz del repositorio a
+  `src/telegraph_writer/assets/`. Ver
   [`CHANGELOG.md`](https://github.com/seguidodoblado/telegraph-writer/blob/main/CHANGELOG.md).
 
 Ver también: [Solución de problemas](es-01-7-solucion-problemas).

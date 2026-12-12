@@ -5,7 +5,7 @@ This is a summary of the main milestones. Full, version-by-version detail is in
 [`debian/changelog`](https://github.com/seguidodoblado/telegraph-writer/blob/main/debian/changelog) in the
 repository.
 
-## Current version: 2.7.0 (2026-10-02)
+## Current version: 2.7.1 (2026-10-05)
 
 ## Main milestones
 
@@ -30,12 +30,17 @@ repository.
   Markdown dialect, each with its own Telegra.ph node.
 - **2.7.0** — The UI can be translated (`gettext`): Spanish stays the source language, with English added as
   the first translated language and real pluralization for counts (articles, views).
+- **2.7.1** — Project standardisation: code in `src/telegraph_writer/` with the UI in `ui/`, `pytest` and `ruff`,
+  CI and CD, language selector in Settings, System/Light/Dark theme, packaging under `/usr/share` with manual
+  pages, GPL-3.0 or later license and Spanish and English documents (privacy policy included).
 
 ## Unreleased (on `main`)
 
-- Project standardisation: code in `src/telegraph_writer/` with the UI in `ui/`, `pytest` and `ruff`, CI and CD,
-  language selector in Settings, System/Light/Dark theme, packaging under `/usr/share` with manual pages, GPL-3.0
-  or later license and Spanish and English documents (privacy policy included). See
+- Fixed floating accents when typing with IBus 1.5.29 + GTK4 (switches the input method to `simple`).
+- Automated UI tests (`tests/gui/`), run with their own X server and D-Bus session, in their own CI job.
+- Bilingual community documents merged into a single file each (`CONTRIBUTING`, `PRIVACY`, `README`,
+  `SECURITY`, `SUPPORT`), like `CODE_OF_CONDUCT.md` already was; the logo moves from the repository root to
+  `src/telegraph_writer/assets/`. See
   [`CHANGELOG.md`](https://github.com/seguidodoblado/telegraph-writer/blob/main/CHANGELOG.md).
 
 See also: [Troubleshooting](en-01-7-troubleshooting).

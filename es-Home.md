@@ -83,4 +83,4 @@ Consulta [Historial de versiones](es-01-9-historial-versiones) o `debian/changel
 
 ---
 
-**Última actualización**: 2026-10-05
+**Última actualización**: 2026-12-12

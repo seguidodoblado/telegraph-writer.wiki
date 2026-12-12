@@ -65,8 +65,8 @@ conservando el borrador sin guardar. Con «Sistema» se usa el idioma del escrit
 
 ## Icono genérico en el lanzador
 
-`telegraph-writer.svg` debe estar en la raíz del repositorio cuando se ejecuta desde el código fuente (en el
-paquete instalado el icono se registra en el tema de iconos del sistema, en `/usr/share/icons/hicolor/scalable/apps`).
+`telegraph-writer.svg` debe estar en `src/telegraph_writer/assets/` cuando se ejecuta desde el código fuente (en
+el paquete instalado el icono se registra en el tema de iconos del sistema, en `/usr/share/icons/hicolor/scalable/apps`).
 
 ## Otras limitaciones conocidas
 
